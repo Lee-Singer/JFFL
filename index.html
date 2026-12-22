@@ -1083,7 +1083,7 @@
       <div class="card" style="margin-bottom:20px;">
         <div class="card-header">
           <div>
-            <div class="card-title">🏆 JFFL League Champions, Regular Season Titles &amp; Points Titles by Year (1996–2025)</div>
+            <div class="card-title">🏆 JFFL League Champions, Regular Season Titles &amp; Points Titles by Year (1996–2026)</div>
             <div class="card-subtitle">Tracks the playoff champion for every JFFL season and runner-up and regular season and points titles since 2010 (excluding 2014 on NFL.com).</div>
           </div>
         </div>
@@ -9527,6 +9527,7 @@
                 const c = r.c;
                 if (!c) return;
                 const wk = parseInt(c[0] && c[0].v, 10);
+                if (isNaN(wk) || wk < 1 || wk > 15) return; // Lock regular-season stats at Week 15
                 const teamName = (c[2] && c[2].v ? c[2].v : "").toString().trim();
                 const mgrName = (c[3] && c[3].v ? c[3].v : "").toString().trim();
                 const pts = parseFloat(c[4] && c[4].v);
@@ -10192,7 +10193,7 @@
                 const c = r.c;
                 if (!c) return;
                 const yVal = parseInt(c[0] && c[0].v, 10);
-                if (isNaN(yVal) || yVal >= 2026 || yVal < 1996) return;
+                if (isNaN(yVal) || yVal > 2026 || yVal < 1996) return;
                 const edVal = normStr(c[1] && c[1].v ? c[1].v : "").replace("JFFL ", "");
                 const platVal = normStr(c[2] && c[2].v ? c[2].v : "Yahoo");
                 const szVal = parseInt(c[3] && c[3].v, 10) || (yVal >= 2021 || yVal === 2014 || yVal <= 2010 ? 10 : 12);
@@ -10200,7 +10201,7 @@
                 if (!rawChamp) return;
 
                 const cleanChamp = rawChamp.replace(/\s*\(.*?\)/g, "").trim();
-                let teamStr = cleanChamp;
+                let teamStr = cleanChamp.toLowerCase() === "in progress" ? "—" : cleanChamp;
                 const mTeam = rawChamp.match(/\((.*?)\)/);
                 if (mTeam && !mTeam[1].endsWith("x)")) teamStr = mTeam[1];
 
